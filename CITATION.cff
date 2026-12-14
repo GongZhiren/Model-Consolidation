@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite this work when using the software."
+title: "Model Consolidation: When Does Refinement Pay?"
+type: software
+repository-code: "https://github.com/GongZhiren/Model-Consolidation"
+url: "https://gongzhiren.github.io/E2E-website/"
+authors:
+  - family-names: Gong
+    given-names: Zhiren
+  - family-names: Wang
+    given-names: Tiantong
+  - family-names: Zeng
+    given-names: Zihao
+  - family-names: Duan
+    given-names: Yiyang
+  - family-names: Xiao
+    given-names: Ming
+  - family-names: Yuen
+    given-names: Chau
+  - family-names: Lim
+    given-names: Wei Yang Bryan

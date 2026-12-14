@@ -10,18 +10,18 @@ label-free residual predictor say when higher-fidelity refinement is worth its d
 memory cost.**
 
 <p align="center">
-  <a href="https://gongzhiren.github.io/personal-website/"><strong>Zhiren Gong</strong></a>, Tiantong Wang, Zeng Zihao, Yiyang Duan, Ming Xiao, Chau Yuen, Wei Yang Bryan Lim
+  <a href="https://gongzhiren.github.io/personal-website/"><strong>Zhiren Gong</strong></a>, Tiantong Wang, Zihao Zeng, Yiyang Duan, Ming Xiao, Chau Yuen, Wei Yang Bryan Lim
 </p>
 
 <table>
   <tr>
     <td align="center">
-      <a href="#citation"><strong>📄 Read the paper</strong></a><br>
-      <sub>Under review · coming soon</sub>
+      <a href="#citation"><strong>📄 Citation</strong></a><br>
+      <sub>Manuscript under review</sub>
     </td>
     <td align="center">
       <a href="https://gongzhiren.github.io/E2E-website/"><strong>🌐 Explore the project</strong></a><br>
-      <sub>Visual story and highlights</sub>
+      <a href="https://gongzhiren.github.io/E2E-website/tutorial.html"><sub>Watch the tutorial</sub></a>
     </td>
     <td align="center">
       <a href="#quick-start"><strong>⚡ Quick start</strong></a><br>
