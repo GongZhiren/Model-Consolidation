@@ -1,5 +1,6 @@
 <p align="center">
   <a name="model-consolidation"></a>
+  <a name="when-does-refinement-pay"></a>
   <a href="https://gongzhiren.github.io/E2E-website/"><img src="assets/banner.png" width="100%" alt="Model Consolidation project page"></a>
 </p>
 
@@ -27,7 +28,7 @@
     </td>
     <td align="center" width="230">
       <a href="#quick-start"><strong>⚡ Start</strong></a><br>
-      <sub>Merge</sub>
+      <sub><a href="#a-label-free-signal-for-refinement">Predictor</a></sub>
     </td>
   </tr>
 </table>
@@ -55,6 +56,10 @@ F(θ) = Σ_a π_a · E_{x∼D_a} || g_θ(x) − g_{θ_a}(x) ||²
 
 where `g_θ` is the merged model's final representation and `g_{θ_a}` is expert `a`'s — label-free
 (it matches expert outputs, not gold labels) but data-assisted.
+
+Exact local excess-loss formulas quantify the cost of approximating this objective.
+The [label-free predictor](#a-label-free-signal-for-refinement) uses the residual of a
+closed-form merge to estimate whether refinement is worth the extra data, compute, and memory.
 
 <p align="center">
   <img src="assets/overview.png" alt="One task-indexed functional objective, a functional-fidelity spectrum of operating points, and budgeted operating-point selection" width="100%">
