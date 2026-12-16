@@ -1,59 +1,46 @@
-<div align="center">
-
-# Model Consolidation
-
-### When Does Refinement Pay?
-
-**Closed-form merging, Gauss–Newton, block-wise, and end-to-end refinement are budgeted
-approximations to one task-indexed functional objective. Exact local excess-loss formulas and a
-label-free residual predictor say when higher-fidelity refinement is worth its data, compute, and
-memory cost.**
-
 <p align="center">
-  <a href="https://gongzhiren.github.io/personal-website/"><strong>Zhiren Gong</strong></a>, Tiantong Wang, Zihao Zeng, Yiyang Duan, Ming Xiao, Chau Yuen, Wei Yang Bryan Lim
+  <a name="model-consolidation"></a>
+  <a href="https://gongzhiren.github.io/E2E-website/"><img src="assets/banner.png" width="100%" alt="Model Consolidation project page"></a>
 </p>
 
+<h2 align="center">Model Consolidation: When Does Refinement Pay?</h2>
+
+<p align="center">
+  Compare closed-form merging, Gauss–Newton, block-wise, and end-to-end refinement under one objective.<br>
+  A <strong>label-free predictor</strong> estimates the benefit of refinement from the merged model’s residual.
+</p>
+
+<p align="center">
+  <a href="https://gongzhiren.github.io/personal-website/"><strong>Zhiren&nbsp;Gong</strong></a> · Tiantong&nbsp;Wang · Zihao&nbsp;Zeng · Yiyang&nbsp;Duan · Ming&nbsp;Xiao · Chau&nbsp;Yuen · Wei&nbsp;Yang&nbsp;Bryan&nbsp;Lim
+</p>
+
+<div align="center">
 <table>
   <tr>
-    <td align="center">
-      <a href="#citation"><strong>📄 Citation</strong></a><br>
-      <sub>Manuscript under review</sub>
+    <td align="center" width="230">
+      <a href="https://gongzhiren.github.io/E2E-website/"><strong>🌐 Project</strong></a><br>
+      <sub>Overview</sub>
     </td>
-    <td align="center">
-      <a href="https://gongzhiren.github.io/E2E-website/"><strong>🌐 Explore the project</strong></a><br>
-      <a href="https://gongzhiren.github.io/E2E-website/tutorial.html"><sub>Watch the tutorial</sub></a>
+    <td align="center" width="230">
+      <a href="https://gongzhiren.github.io/E2E-website/tutorial.html"><strong>▶ Tutorial</strong></a><br>
+      <sub>Watch</sub>
     </td>
-    <td align="center">
-      <a href="#quick-start"><strong>⚡ Quick start</strong></a><br>
-      <sub>Run a merge out of the box</sub>
-    </td>
-    <td align="center">
-      <a href="#a-label-free-signal-for-refinement"><strong>🧩 Label-free signal</strong></a><br>
-      <sub>Refine-or-stop, before you train</sub>
+    <td align="center" width="230">
+      <a href="#quick-start"><strong>⚡ Start</strong></a><br>
+      <sub>Merge</sub>
     </td>
   </tr>
 </table>
 
-[![Paper](https://img.shields.io/badge/paper-under_review-b31b1b.svg)](#citation)
-[![Project page](https://img.shields.io/badge/🌐_project-E2E--website-1f6feb.svg)](https://gongzhiren.github.io/E2E-website/)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org)
-[![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c.svg)](https://pytorch.org)
-[![FusionBench](https://img.shields.io/badge/built_on-FusionBench-8a2be2.svg)](https://github.com/tanganke/fusion_bench)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Paper](https://img.shields.io/badge/paper-under_review-b31b1b.svg?style=flat-square)](#citation)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg?style=flat-square)](https://www.python.org)
+[![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c.svg?style=flat-square)](https://pytorch.org)
+[![FusionBench](https://img.shields.io/badge/built_on-FusionBench-8a2be2.svg?style=flat-square)](https://github.com/tanganke/fusion_bench)
+[![License: MIT](https://img.shields.io/badge/License-MIT-078579.svg?style=flat-square)](LICENSE)
 
-[Why](#why-model-consolidation) · [Spectrum](#the-operating-point-spectrum) · [Quick start](#quick-start) · [Label-free signal](#a-label-free-signal-for-refinement) · [Citation](#citation)
+[**Method**](#why-model-consolidation) · [**Trade-offs**](#the-operating-point-spectrum) · [**Install**](#installation) · [**Predictor**](#a-label-free-signal-for-refinement) · [**Reproduce**](RESULTS.md) · [**Citation**](#citation)
 
 </div>
-
-<p align="center">
-  <img src="assets/overview.png" alt="One task-indexed functional objective, a functional-fidelity spectrum of operating points, and budgeted operating-point selection" width="100%">
-</p>
-
-<p align="center"><em>One objective, a fidelity spectrum from parameter-space metrics to end-to-end refinement, and a budget that selects the operating point.</em></p>
-
-## News
-
-- **2026 — initial release.** Reference implementation of the consolidation methods (E2E-Merge, GN-Merge, block-wise) and the label-free refinement predictor.
 
 ## Why Model Consolidation?
 
@@ -68,6 +55,12 @@ F(θ) = Σ_a π_a · E_{x∼D_a} || g_θ(x) − g_{θ_a}(x) ||²
 
 where `g_θ` is the merged model's final representation and `g_{θ_a}` is expert `a`'s — label-free
 (it matches expert outputs, not gold labels) but data-assisted.
+
+<p align="center">
+  <img src="assets/overview.png" alt="One task-indexed functional objective, a functional-fidelity spectrum of operating points, and budgeted operating-point selection" width="100%">
+</p>
+
+<p align="center"><em>One objective, a fidelity spectrum from parameter-space metrics to end-to-end refinement, and a budget that selects the operating point.</em></p>
 
 <table>
   <tr>
@@ -88,15 +81,17 @@ no learned router and the same per-example inference cost.
 | Operating point | File | Cost | What it restores |
 |---|---|---|---|
 | Closed-form (RegMean++) | *FusionBench* | statistics pass + solve | layer-local activation match |
-| Current-point quadratic (**GN-Merge**) | `method/e2e_merge/gn_merge.py` | a few matrix-free CG solves | current-point cross-layer geometry |
-| Block-wise refinement | `method/e2e_merge/blockwise_e2e_merge.py` | one block group in memory | partial joint scope, memory-controlled |
-| End-to-end (**E2E-Merge**) | `method/e2e_merge/clip_e2e_merge.py` | full training trajectory | the full nonlinear objective |
+| Current-point quadratic (**GN-Merge**) | [`method/e2e_merge/gn_merge.py`](method/e2e_merge/gn_merge.py) | a few matrix-free CG solves | current-point cross-layer geometry |
+| Block-wise refinement | [`method/e2e_merge/blockwise_e2e_merge.py`](method/e2e_merge/blockwise_e2e_merge.py) | one block group in memory | partial joint scope, memory-controlled |
+| End-to-end (**E2E-Merge**) | [`method/e2e_merge/clip_e2e_merge.py`](method/e2e_merge/clip_e2e_merge.py) | full training trajectory | the full nonlinear objective |
 
 <p align="center">
   <img src="assets/fig_frontier.png" alt="Data, compute, and memory budget frontiers on ViT-B/32" width="92%">
 </p>
 
 <p align="center"><em>Three slices of the budget frontier — refinement overtakes the closed-form merge at 128 examples/task, crosses it in seconds of extra compute, and block-wise refinement fills the memory gap.</em></p>
+
+For each operating point, see the [reproduction commands](RESULTS.md) and the [refinement predictor](#a-label-free-signal-for-refinement).
 
 ## Installation
 
@@ -119,7 +114,7 @@ or by pointing `FUSIONBENCH_ROOT` at a checkout that already contains them (see
 
 ## Quick start
 
-Merge the eight ViT-B/32 CLIP experts with `E2E-Merge` and evaluate under the standard harness:
+After [installation](#installation), merge the eight ViT-B/32 CLIP experts with `E2E-Merge` and evaluate under the standard harness:
 
 ```bash
 fusion_bench \
@@ -185,6 +180,10 @@ RESULTS.md               Command-to-number reproduction map
 
 Closed-form baselines (RegMean / RegMean++, Fisher, Iso-C, TSV-M, Task Arithmetic) are
 FusionBench's own methods, run under the same pools.
+
+## News
+
+- **2026 — initial release.** Reference implementation of the consolidation methods (E2E-Merge, GN-Merge, block-wise) and the label-free refinement predictor.
 
 ## Citation
 
